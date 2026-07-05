@@ -1,16 +1,40 @@
-# Project 2: Automated Quality Inspection (Computer Vision)
-**DecodeLabs Industrial Training Kit | Batch 2026**
+# Automated Quality Inspection System 🤖
 
-## Project Overview
-This repository contains a standalone corporate production script designed for real-time automated quality control inspection on an industrial conveyor belt loop. The pipeline ingests high-definition video frame components, leverages spatial pre-processing algorithms via OpenCV to clean noise matrices, isolates geometric objects, and applies dual-conditional boundary logic to isolate passing components from geometric or mass-surface defects.
+## 🌟 Overview
+This project is an automated machine perception quality control platform designed to monitor live industrial conveyor belt feeds. The system bridges the gap between raw optical camera streams and real-time manufacturing decisions. By implementing digital image pre-processing pipelines alongside custom geometric pass/fail logic gates, the architecture grants machines the ability to "see" and instantly isolate surface anomalies, dimensional flaws, or missing components with absolute precision.
 
-## Inspection Pipeline Architecture
-1. **Grayscale Matrix Conversion:** Normalizes raw multi-channel chromatic data to eliminate processing overhead.
-2. **Gaussian Filtering:** Minimizes background pixel noise and mechanical vibrations utilizing an optimized kernel mask.
-3. **Binary Segmentation/Thresholding:** Segregates physical moving components from conveyor belt background frames.
-4. **Contour Extraction (`RETR_EXTERNAL`):** Automatically maps the absolute outermost physical borders of scanned elements to extract dimensional properties.
-5. **Pass/Fail Structural Evaluation:** Executes instant mass area bounding metrics and structural aspect ratio analysis to trigger real-time error flags upon identifying cracks, structural warps, or missing parts.
+## 🤖 Components
 
-## Execution Requirements
-- Python 3.x
-- Dependencies: `numpy`, `opencv-python`
+### 1. High-Definition Inspection Camera
+The physical or simulated optical sensory input mounted directly above the conveyor layout. It captures high-resolution raw video frames of passing mechanical parts under standard factory lighting.
+
+### 2. Chromatic & Frequency Filtering Pipeline
+The initial data-cleaning engine. It leverages optimized grayscale normalization and Gaussian blur matrix smoothing to eliminate background pixel noise, high-frequency reflections, and industrial conveyor vibrations.
+
+### 3. Binary Segmentation & Thresholding Module
+The extraction engine that separates target components from the background. By applying binary segmentation masks, it turns structural features into easily calculable shapes for absolute boundary verification.
+
+### 4. Contour Isolation & Geometry Evaluation Loop
+The analytical core of the software. It tracks the absolute outermost structural boundaries (`RETR_EXTERNAL`) of passing components, measuring real-time mass surface area and aspect ratio values against factory tolerances.
+
+## ⚙️ Features
+* **Real-Time Machine Perception:** Transforms continuous raw image frames into binary matrices for instant feature extraction.
+* **Automated Defect Tagging:** Leverages geometric logic gates to instantly evaluate component mass and flag cracks, warping, or dimensional deviations.
+* **Non-Invasive Quality Control:** Inspects components continuously on moving belts without requiring physical contact or halting production lines.
+
+## 🖥️ System Requirements
+
+### Hardware / Environment Constraints
+* **Factory Conveyor Setup:** Fixed overhead camera assembly tracking moving industrial parts.
+* **Standard Component Spec Grid:** Baseline physical parts mapped to explicit structural boundaries.
+
+### Software
+* **Python 3.9 or higher:** The core programming language environment for the inspection scripts.
+* **OpenCV (Open Source Computer Vision Library):** The primary computer vision framework for frame processing.
+* **NumPy:** For high-performance matrix operations and numerical array analysis.
+
+## 📹 Deployment Output
+Watch the automated optical inspection pipeline execution log for the quality control node:
+
+`Initializing Automated Optical Inspection Node...`  
+`System Check Complete. Evaluation Outcome: [ PASS ]`
